@@ -16,7 +16,8 @@ from .coverage import folders_missing_readmes
 from .details import describe
 from .importer import import_image, readme_stub, validate_placement
 from .duplicates import find_duplicates
-from .media import MEDIA_DIR, QUALITIES, fetch_posts, local_media
+from .live import LIVE_DIR, SORTS, fetch_live
+from .media import MEDIA_DIR, QUALITIES, FetchError, fetch_posts, local_media
 from .names import check_names
 from .pack import build_pack
 from .palette import extract_library
@@ -140,6 +141,13 @@ def build_parser() -> argparse.ArgumentParser:
     fetch.add_argument("--limit", type=int, default=0, help="stop after this many posts")
     fetch.add_argument("--dry-run", action="store_true", help="say what would be fetched")
 
+    live = commands.add_parser(
+        "live", help="download today's icons and thumbnails of a Roblox chart (uses the network)"
+    )
+    live.add_argument("--sort", default="top-playing-now", choices=list(SORTS), help="which chart")
+    live.add_argument("--limit", type=int, default=30, help="how many games, from the top")
+    live.add_argument("--thumbs", type=int, default=4, help="thumbnails per game, 1 to 10")
+
     gaps = commands.add_parser("coverage", help="list subject folders that have media and no README")
     gaps.add_argument("--collection", default="", choices=["", *COLLECTIONS], metavar="NAME")
     gaps.add_argument("--fail", action="store_true", help="exit 1 when any folder is missing a README")
@@ -206,6 +214,18 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"{saved} new files, {total / 1e6:.0f} MB, {len(failures)} failures, in {MEDIA_DIR}/"
         )
+        return 1 if failures else 0
+
+    if args.command == "live":
+        try:
+            games, failures = fetch_live(root, args.sort, args.limit, args.thumbs)
+        except (FetchError, OSError, ValueError) as error:
+            print(f"failed: {error}")
+            return 1
+        for failure in failures:
+            print(f"failed: {failure}")
+        icons = sum(1 for game in games if game.icon)
+        print(f"{len(games)} games, {icons} icons, in {LIVE_DIR}/. Read {LIVE_DIR}/README.md, then the sheets.")
         return 1 if failures else 0
 
     if args.command == "records":
