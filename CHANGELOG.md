@@ -3,6 +3,13 @@
 Notable changes to the tools and the documentation. Reference images are not
 listed individually; their folder README is the record.
 
+## Unreleased
+
+- `roblox-refs live` downloads today's icons and thumbnails of a Roblox chart
+  into `game-refs/live/`, which Git ignores, with contact sheets and an index.
+- `game-refs/store-media.md` groups the store art of the top 30 games by
+  technique, and lists 9 official trailers checked against their channels.
+
 ## 0.4.0 - 2026-12-05
 
 - `roblox-refs fetch` downloads the videos and images behind the X posts into
