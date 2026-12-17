@@ -39,6 +39,10 @@ the games' official icons and thumbnails.
   strong contrast.
 - `uv run --project tools roblox-refs games <words>` searches names, creators,
   genres and notes.
+- These folders are a snapshot. `uv run --project tools roblox-refs live`
+  downloads what today's top games show into `live/`, which Git ignores.
+- [store-media.md](./store-media.md) groups the icons, thumbnails and trailers of
+  the top 30 games by technique, with official trailer links.
 
 These are thumbnails and icons, not gameplay captures. For how something moves or
 feels, use [x-refs](../x-refs/). For interfaces, use [ui-styles](../ui-styles/).

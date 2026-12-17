@@ -111,6 +111,7 @@ uv run --project tools roblox-refs doctor
 | `posts` | Search linked creator posts |
 | `records` | Check every game and post record |
 | `fetch` | Download the videos and images behind the posts (uses the network) |
+| `live` | Download today's icons and thumbnails of a Roblox chart (uses the network) |
 
 ## Get the videos and images
 
@@ -127,6 +128,20 @@ Files land in `x-refs/media/<category>/`, named by post ID. Git ignores that
 folder. Running it again only fetches what is missing. A post its author has
 deleted is reported and skipped. The media belongs to its creators: use it to
 study, and do not republish it.
+
+## Get today's store art
+
+`game-refs/` is a snapshot. To see what the top games show today:
+
+```bash
+uv run --project tools roblox-refs live                        # the 30 most played games
+uv run --project tools roblox-refs live --sort up-and-coming   # new games that grow fast
+```
+
+Files land in `game-refs/live/`, with contact sheets in `sheets/` and an index in
+`README.md`. Git ignores that folder, and each run replaces it. It reads only
+Roblox's public endpoints and images, with no account and no cookie.
+[game-refs/store-media.md](../game-refs/store-media.md) explains what the art does.
 
 ## How search works
 
